@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+    name: myfirstpod
+    labels:
+      newlbl1: ankur1
+      newlbl2: ankur2  
+spec:
+    containers:
+       - name: firstcontainer
+         image: coolgourav147/nginx-custom
+         env:
+           - name: myname
+             value: ankur
+           - name: mysurname
+             value: pathak
+         args: ["sleep", "3600"]
+       - name: secondcontainer
+         image: coolgourav147/nginx-custom
+    initContainers:
+      - name: firstinitcontainer
+        image: coolgourav147/nginx-custom
+        env:
+          - name: myname
+            value: ankur
+          - name: mysurname
+            value: pathak
+        args: ["sleep", "30"]
+      - name: secondinitcontainer
+        image: coolgourav147/nginx-custom
+        env:
+          - name: myname
+            value: ankur
+          - name: mysurname
+            value: pathak
+        args: ["sleep", "30"]

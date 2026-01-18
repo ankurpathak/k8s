@@ -1,0 +1,155 @@
+putty.exe -ssh root@somewhere.com -pw
+
+systeminfo
+
+minikube
+
+minikube start
+
+kubectl get pods
+
+minikube ip
+
+minikube ssh
+
+ifconfig
+
+user: docker
+password: tcuser
+certificate: C:\Users\LENOVO\.minikube\machines\minikube\
+
+minikube dashboard
+
+vagrant up
+
+vagrant destroy
+
+>vagrant plugin install vagrant-vmware-desktop
+
+vagrant ssh master
+
+ ip addr show
+ 
+ sudo kubeadm init --pod-network-cidr=10.244.0.0/16 --cri-socket unix:///var/run/cri-dockerd.sock
+ sudo kubeadm join 192.168.60.141:6443 --token 2mj72e.yfxncyi2dmfwwrj9  --discovery-token-ca-cert-hash sha256:621de962df921a750369d5390245c3daf0f0071deecb7aa7fe119e999f393f91 --cri-socket unix:///var/run/cri-dockerd.sock
+ 
+ kubectl without admin
+ 
+ kubectl get pods -A
+ 
+ kubectl get nodes
+ 
+ Nodes -> Pods -> ReplicaSet -> Deployment
+ 
+ Packets -> Sevice Port -> Pods Port
+ 
+sudo kubeadm init --apiserver-advertise-address=192.168.60.141 --apiserver-cert-extra-sans=master.local,192.168.60.141 --pod-network-cidr=10.244.0.0/16 --cri-socket unix:///var/run/cri-dockerd.sock 
+sudo kubeadm join master.local:6443  --token g71jdb.8l6u4k88xpi52s0d --discovery-token-ca-cert-hash sha256:4ec60f0ee896a7f0cf81fdb4a63ab4acffa847665739ec30a114bfc8d979a31a --cri-socket unix:///var/run/cri-dockerd.sock
+
+
+sudo apt-get install bash-completion
+ echo $SHELL
+ kubectl completion bash > kubecom.sh
+source $HOME/.kube/kubecom.sh
+
+kubectl run firstpod --generator=run-pod/v1 --image=coolgourav147/nginx-custom #deprecated
+kubectl run firstpod  --image=coolgourav147/nginx-custom
+
+https://kubernetes.io/docs/reference/kubectl/   search Resource types
+kubctl get pods/pod/po
+ 
+kubectl get po -o wide
+kubectl get po -o yaml
+kubectl get po -o json
+
+kubectl explain pods
+
+docker container ls
+docker container rm -f containerid
+
+kubectl describe po firstpod | less
+kubectl get pods -w
+
+kubectl delete pod firstpod
+
+kubectl label pod firstpod env=testing
+kubectl label --overwrite pod firstpod env=prod
+kubectl label pod firstpod env-
+kubectl label pods --all status=xyz
+
+kubectl get pod firstpod --show-labels
+kubectl run secondpod  --image=coolgourav147/nginx-custom --dry-run  //deprecated
+kubectl run secondpod  --image=coolgourav147/nginx-custom --dry-run=client
+
+kubectl delete pods --all
+
+vagrant plugin install vagrant-scp
+
+kubectl create -f myfirstpod.yml --dry-run=client
+
+vagrant scp .\myfirstpod.yml master:~
+
+vagrant scp master:~/myfirstpod.yml .
+
+kubectl create -f myfirstpod.yml
+
+kubectl explain pod --recursive | less
+
+kubectl run secondpod  --image=coolgourav147/nginx-custom --dry-run=client -o yaml > mysecondpod.yaml
+
+kubectl apply -f mysecondpod.yaml
+
+kubectl edit pod myfirstpod
+
+ kubectl delete -f myfirstpod.yml
+ 
+ kubectl apply -f myfirstpod.yml --dry-run=client
+ kubectl apply -f myfirstpod.yml --dry-run=server
+ 
+ kubectl diff -f myfirstpod.yml
+ 
+ docker exec -it 778e4f1d2530 env
+ 
+  docker container exec -it 778e4f1d2530 bash
+  kubectl exec myfirstpod -- env
+  kubectl exec myfirstpod -c myfirstpod -- env
+  kubectl exec myfirstpod -it  -- bash
+  kubectl exec myfirstpod -c myfirstpod -it -- bash
+  
+
+  
+ docker container run -itd ubuntu sleep 30
+ 
+ netcat -l -p 8000
+ telnet localhost 8000
+ ctrl + ]
+ q
+
+netstat -nltp
+
+ kubectl expose pod secondpod --port=8000 --target-port=80 --name myfirstservice
+ 
+  kubectl expose pod secondpod --port 8000 --target-port 80 --type NodePort --name myfirstservice1
+  
+  kubectl describe svc myfirstservice
+  
+  kubectl explain rc
+  kubectl get rc
+   kubectl create -f firstrc.yaml
+   
+   kubectl describe svc myfirstservice
+   
+   kubectl delete rc firstreplicationcontroller
+   kubectl delete rc firstreplicationcontroller --cascade=false
+   kubectl scale rc --replicas=5 firstreplicationcontroller
+   kubectl edit rc firstreplicationcontroller
+   kubectl replace -f firstrc.yaml
+    kubectl delete -f firstrc.yaml
+	
+	kubectl get all
+
+ 
+ 
+ 
+ 
+
