@@ -34,8 +34,14 @@ echo "[INFO] Installing cri-dockerd..."
 VER=$(curl -s https://api.github.com/repos/Mirantis/cri-dockerd/releases/latest | grep tag_name | cut -d '"' -f 4 | sed 's/v//')
 
 # Fixed download and extraction
-wget https://github.com/Mirantis/cri-dockerd/releases/download/v${VER}/cri-dockerd-${VER}.amd64.tgz
-tar xzvf cri-dockerd-${VER}.amd64.tgz
+#For Windows
+#wget https://github.com/Mirantis/cri-dockerd/releases/download/v${VER}/cri-dockerd-${VER}.amd64.tgz
+#For Mac
+wget https://github.com/Mirantis/cri-dockerd/releases/download/v${VER}/cri-dockerd-${VER}.arm64.tgz
+#For Win
+#tar xzvf cri-dockerd-${VER}.amd64.tgz
+#For Mac
+tar xzvf cri-dockerd-${VER}.arm64.tgz
 cp cri-dockerd/cri-dockerd /usr/local/bin/
 chmod +x /usr/local/bin/cri-dockerd
 
@@ -50,6 +56,9 @@ sed -i 's|/usr/bin/cri-dockerd|/usr/local/bin/cri-dockerd|' /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable cri-docker.service
 systemctl enable --now cri-docker.socket
+
+#systemctl status cri-docker.service
+#systemctl status cri-docker.socket
 
 echo "[INFO] Installing Kubernetes components..."
 K8S_VERSION="v1.35"

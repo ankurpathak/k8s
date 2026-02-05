@@ -32,7 +32,8 @@ vagrant ssh master
  
  sudo kubeadm init --pod-network-cidr=10.244.0.0/16 --cri-socket unix:///var/run/cri-dockerd.sock
  sudo kubeadm join 192.168.60.141:6443 --token 2mj72e.yfxncyi2dmfwwrj9  --discovery-token-ca-cert-hash sha256:621de962df921a750369d5390245c3daf0f0071deecb7aa7fe119e999f393f91 --cri-socket unix:///var/run/cri-dockerd.sock
- 
+
+
  kubectl without admin
  
  kubectl get pods -A
@@ -46,6 +47,7 @@ vagrant ssh master
 sudo kubeadm init --apiserver-advertise-address=192.168.60.141 --apiserver-cert-extra-sans=master.local,192.168.60.141 --pod-network-cidr=10.244.0.0/16 --cri-socket unix:///var/run/cri-dockerd.sock 
 sudo kubeadm join master.local:6443  --token g71jdb.8l6u4k88xpi52s0d --discovery-token-ca-cert-hash sha256:4ec60f0ee896a7f0cf81fdb4a63ab4acffa847665739ec30a114bfc8d979a31a --cri-socket unix:///var/run/cri-dockerd.sock
 
+sudo kubeadm join master.local:6443 --token ylawft.4cagubwpfxqklm2a --discovery-token-ca-cert-hash sha256:7599e97fe0327c0e084943a4f83710571c90258cd8d72ecb950a76d7f26a26eb  --cri-socket unix:///var/run/cri-dockerd.sock
 
 sudo apt-get install bash-completion
  echo $SHELL
@@ -148,8 +150,32 @@ netstat -nltp
 	
 	kubectl get all
 
+    kubectl delete pod --all
+    kubectl delete rc --all
+    kubectl explain rc --recursive | less
+    kubectl explain rs --recursive | less
+    kubectl explain rs
+    kubectl delete rs firstrs
+    kubectl get rs -o wide
+    kubectl get all -o wide --show-labels
+    kubectl get deploy
+    kubectl get rs -o wide
+    kubectl explain deploy --recursive | less
+
+docker build -f Dockerfile1 -t ankurpathak/nginx-custom-html:v1 .
+docker build -f Dockerfile1 -t ankurpathak/nginx-custom-html:v2 .
  
  
- 
+ docker push ankurpathak/nginx-custom-html:v2
+ docker image rm ankurpathak/nginx-custom-html:v2    
  
 
+docker rm -f $(docker ps -a -q)
+kubectl apply -f firstdeploy.yml ; watch "kubectl get rs -o wide"
+kubectl rollout status deployment firstdeploy
+kubectl apply -f firstdeploy.yml ; watch "kubectl get all -o wide"
+
+kubectl get all -o wide
+
+kubectl describe deploy firstdeploy
+kubectl rollout history deploy firstdeploy

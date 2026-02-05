@@ -109,4 +109,10 @@ Vagrant.configure("2") do |config|
     SHELL
 	
 	#config.vm.provision "shell", path: "k8s-setup.sh"
+
+  config.vm.provision "shell" do |s|
+    s.path = "k8s-setup.sh"
+    # Sets environment variables for the shell script execution
+    s.env = { "DEBIAN_FRONTEND" => "noninteractive" }
+  end
 end
