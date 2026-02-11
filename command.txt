@@ -179,3 +179,36 @@ kubectl get all -o wide
 
 kubectl describe deploy firstdeploy
 kubectl rollout history deploy firstdeploy
+kubectl apply -f firstdeploy.yml --record
+
+kubectl get deploy -o wide
+kubectl rollout undo deployment firstdeploy
+kubectl rollout undo --help | less
+
+kubectl rollout undo --to-revision=2 deploy firstdeploy
+kubectl rollout pause deployment firstdeploy
+kubectl rollout resume deployment firstdeploy
+docker container stats 817804385c89
+
+kubectl get ns
+kubectl api-resources | less
+kubectl create ns test
+kubectl apply -f firstpod.yml --namespace test
+kubectl get pods -n test
+kubectl get pods --all-namespaces
+kubectl delete -f firstpod.yml -n test
+kubectl apply -f firstpod.yml -n test
+kubectl delete pod pod3 -n test
+curl -k https://192.168.60.141:6443/api/v1/namespaces/kube-public/configmaps/cluster-info
+kubectl get pods -n kube-system
+kubectl config set-context --current --namespace=test
+kubectl get pod -n default
+kubectl exec -n test -it testnswebserver -- bash
+kubectl exec -n test -it testnswebserver -- bash
+nslookup myfirstservice.default
+curl myfirstservice.default:9000
+
+myfirstservice.default.svc.cluster.local
+kubectl delete ns test
+kubectl describe ns myns
+kubectl get resourcequota myquota -n myns
